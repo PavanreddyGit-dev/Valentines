@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="question-section">
+            <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHJleXN6bmZ0bmZ3bm96Z3RreXN6bmZ0bmZ3bm96Z3RreXN6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZ力をZSZmYWtlX2lk/FTGah7Mx3ss04P0PX6/giphy.gif" alt="Cute Bear">
+            <h1>Will you be my Valentine?</h1>
+            <div class="buttons">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+        <div id="response-section" class="hidden">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHJleXN6bmZ0bmZ3bm96Z3RreXN6bmZ0bmZ3bm96Z3RreXN6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZ力をZSZmYWtlX2lk/l4FGA6pA8IuP05G0w/giphy.gif" alt="Spongebob Success">
+            <h1>YAY!!! Best decision ever! 😘</h1>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+body {
+    background-color: #ffdde1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+}
+.container { text-align: center; }
+.buttons { margin-top: 20px; position: relative; }
+button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin: 0 10px;
+}
+#yesBtn { background-color: #ff4d6d; color: white; }
+#noBtn { background-color: #808080; color: white; position: absolute; }
+.hidden { display: none; }
+img { width: 200px; border-radius: 20px; }
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const questionSection = document.getElementById("question-section");
+const responseSection = document.getElementById("response-section");
+
+// Move the "No" button when hovered
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+});
+
+// Show success message when "Yes" is clicked
+yesBtn.addEventListener("click", () => {
+    questionSection.classList.add("hidden");
+    responseSection.classList.remove("hidden");
+});
